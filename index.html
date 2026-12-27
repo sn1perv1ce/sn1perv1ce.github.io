@@ -134,57 +134,72 @@ new IntersectionObserver(function(en){if(en[0].isIntersecting)run()},{threshold:
 .legal-body{border:2px solid #7b2ff7;border-top:none;background:rgba(10,4,24,.85);padding:16px 18px;font-size:13px;line-height:1.65;color:#cfc4e8}
 .legal-body p{margin:0 0 10px}.legal-body b{color:#fff}.legal-body a{color:#00e5ff}
 </style>
-<!-- SN1PER RADIO player (MySpace style) -->
+<!-- COCOTEO FM — official YouTube embeds player -->
 <style>
-body{padding-bottom:96px}
-#sniper-radio{position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:9px 12px;background:linear-gradient(135deg,#1a0b2e,#0d0520);border:2px solid #ff2e88;border-radius:14px;box-shadow:0 0 18px rgba(255,46,136,.55),0 6px 24px rgba(0,0,0,.7);color:#fff;font-family:Anton,Impact,sans-serif}
-#sniper-radio .disc{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 5px);border:2px solid #ffd60a;display:grid;place-items:center;font-size:16px}
-#sniper-radio.playing .disc{animation:sr-spin 1.8s linear infinite}
-@keyframes sr-spin{to{transform:rotate(360deg)}}
+body{padding-bottom:150px}
+#sniper-radio{position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;max-width:560px;margin:0 auto;padding:10px 12px;background:linear-gradient(135deg,#1a0b2e,#0d0520);border:2px solid #ff2e88;border-radius:14px;box-shadow:0 0 18px rgba(255,46,136,.55),0 6px 24px rgba(0,0,0,.7);color:#fff;font-family:Anton,Impact,sans-serif}
+#sniper-radio .row{display:flex;align-items:center;gap:10px}
+#sr-video{flex:0 0 128px;width:128px;height:72px;border-radius:8px;overflow:hidden;background:#000;border:2px solid #ffd60a}
+#sr-video iframe{width:100%;height:100%;border:0;display:block}
 #sniper-radio .meta{flex:1 1 auto;min-width:0;line-height:1.15}
 #sniper-radio .meta b{display:block;font-size:15px;letter-spacing:1px;color:#ffd60a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sniper-radio .meta span{display:block;font-family:Arial,sans-serif;font-size:11px;color:#00e5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sr-btn{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid #ffd60a;background:#ff2e88;color:#fff;font-size:20px;cursor:pointer;animation:sr-pulse 1.4s ease-in-out infinite}
-#sniper-radio.playing #sr-btn{animation:none;background:#7b2ff7}
+#sr-track{display:block;font-family:Arial,sans-serif;font-size:12px;color:#00e5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#sr-count{display:block;font-family:Arial,sans-serif;font-size:10px;color:#cfc4e8;margin-top:2px}
+#sniper-radio .ctrls{display:flex;gap:6px;flex:0 0 auto}
+#sniper-radio .ctrls button{width:40px;height:40px;border-radius:50%;border:2px solid #ffd60a;background:#7b2ff7;color:#fff;font-size:15px;cursor:pointer}
+#sr-btn{background:#ff2e88!important;width:48px!important;height:48px!important;font-size:19px!important;animation:sr-pulse 1.4s ease-in-out infinite}
+#sniper-radio.playing #sr-btn{animation:none}
 @keyframes sr-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.7)}50%{box-shadow:0 0 0 12px rgba(255,214,10,0)}}
-#sr-vol{flex:0 0 52px;accent-color:#ff2e88;cursor:pointer}
-@media(max-width:380px){#sr-vol{display:none}}
+#sr-shuffle.on{background:#ffd60a!important;color:#1a0b2e!important}
+#sr-legal{font-family:Arial,sans-serif;font-size:9.5px;line-height:1.35;color:#9d8fc4;margin-top:8px}
+@media(max-width:430px){#sr-video{flex-basis:80px;width:80px;height:45px}#sniper-radio .ctrls{gap:4px}#sniper-radio .ctrls button{width:30px;height:30px;font-size:12px}#sr-btn{width:38px!important;height:38px!important}#sniper-radio .meta b{font-size:13px}}
 </style>
-<div id="sniper-radio" role="region" aria-label="SN1PER RADIO player">
-  <div class="disc" aria-hidden="true">📻</div>
-  <div class="meta"><b>📻 COCOTEO FM</b><span id="sr-status">SN1PER RADIO — tap play</span></div>
-  <input id="sr-vol" type="range" min="0" max="100" value="55" aria-label="Volume">
-  <button id="sr-btn" type="button" aria-label="Play radio">▶</button>
-  <audio id="sr-audio" src="cocoteo-loop.mp3" loop preload="none"></audio>
+<div id="sniper-radio" role="region" aria-label="Cocoteo FM player">
+  <div class="row">
+    <div id="sr-video"><div id="sr-player"></div></div>
+    <div class="meta"><b>📻 COCOTEO FM</b><span id="sr-track">Tap play — real station, official videos</span><span id="sr-count"></span></div>
+    <div class="ctrls">
+      <button id="sr-shuffle" type="button" aria-label="Shuffle" title="Shuffle">🔀</button>
+      <button id="sr-prev" type="button" aria-label="Previous track">⏮</button>
+      <button id="sr-btn" type="button" aria-label="Play radio">▶</button>
+      <button id="sr-next" type="button" aria-label="Next track">⏭</button>
+    </div>
+  </div>
+  <div id="sr-legal">Music streamed from official YouTube videos. All rights belong to the artists/labels. We don't own or host this music — just promoting Cocoteo FM.</div>
 </div>
 <script>
 (function(){
+  var TRACKS=[["xp6706wVdCI", "Anuel AA — Amanece"], ["KktT_jxfR8s", "Axel Rulay, Farruko, El Alfa — Si Es Trucho Es Trucho (Remix)"], ["hoQmSA6MRAk", "Bad Bunny — Otra Noche en Miami"], ["myDIeOjqQos", "Bad Bunny — EoO"], ["T0TYa76Se8w", "Bb Trickz — Malvada"], ["RcbPEaha-jQ", "CA7RIEL & Paco Amoroso — Dumbai"], ["FPKjcPIC62w", "Calle 13 — Suave"], ["yxlE4alDecE", "Chimbala x Omega — Se Me Nota"], ["To-Ho9VZAmY", "Don Omar — Intocable"], ["s5yRZOQ3EWI", "El Alfa — La Mamá de la Mamá"], ["wlNplxA_OgA", "Elvis Crespo, Jerry Rivera — Nuestra Canción"], ["y8trd3gjJt0", "Farruko — Pepas"], ["x2oUajHp8pg", "Feid, ATL Jacob — LUNA"], ["2jYEz66J_J4", "KAROL G, Mariah Angeliq — EL MAKINON"], ["5VOP0A491sg", "Myke Towers — Girl"], ["htK5hV5BtlU", "RaiNao — mariposas en el estómago"], ["8zcZC4HVr68", "Romeo Santos — Canalla"], ["MkR7NC-HNCA", "ROSALÍA — CANDY"], ["O1wUdB7MQbI", "Tainy, Bad Bunny — MOJABI GHOST"], ["s2Zrmd8Men4", "Tokischa, Bulin 47 — Celos"], ["wkEnSsnN_nE", "Young Miko — Ni le cabe"], ["IeqQ-UWgxuY", "Jhayco — X"], ["76R2Q9vObqI", "Rauw Alejandro — Macacoa 2000"], ["eHeZ354hKsE", "Fuerza Regida — Suzuki"]];
+  var idx=Math.floor(Math.random()*TRACKS.length),player=null,ready=false,shuffle=true,started=false;
   var box=document.getElementById('sniper-radio'),btn=document.getElementById('sr-btn'),
-      audio=document.getElementById('sr-audio'),vol=document.getElementById('sr-vol'),
-      status=document.getElementById('sr-status'),started=false;
-  audio.volume=0.55;
-  function setUI(){
-    var on=!audio.paused;
-    box.classList.toggle('playing',on);
-    btn.textContent=on?'❚❚':'▶';
-    btn.setAttribute('aria-label',on?'Pause radio':'Play radio');
-    status.textContent=on?'SN1PER RADIO — ON AIR':'SN1PER RADIO — tap play';
-  }
-  function play(){var p=audio.play();if(p&&p.catch)p.catch(function(){setUI();});}
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();started=true;
-    if(audio.paused)play();else audio.pause();
-  });
-  audio.addEventListener('play',setUI);
-  audio.addEventListener('pause',setUI);
-  audio.addEventListener('error',function(){status.textContent='Radio offline — tap to retry';});
-  vol.addEventListener('input',function(){audio.volume=vol.value/100;});
-  vol.addEventListener('click',function(e){e.stopPropagation();});
-  // MySpace-style: music starts on first tap anywhere (browsers block true autoplay)
-  document.addEventListener('pointerdown',function firstTap(e){
-    document.removeEventListener('pointerdown',firstTap);
-    if(!started&&audio.paused){started=true;play();}
-  });
+      trackEl=document.getElementById('sr-track'),countEl=document.getElementById('sr-count'),
+      shufBtn=document.getElementById('sr-shuffle');
+  shufBtn.classList.add('on');
+  function label(){trackEl.textContent=TRACKS[idx][1];countEl.textContent='Track '+(idx+1)+' / '+TRACKS.length+' · via YouTube';}
+  label();
+  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player('sr-player',{host:'https://www.youtube-nocookie.com',width:'128',height:'72',
+      videoId:TRACKS[idx][0],
+      playerVars:{playsinline:1,rel:0,modestbranding:1},
+      events:{onReady:function(){ready=true;if(started)player.playVideo();},
+        onStateChange:function(e){
+          if(e.data===YT.PlayerState.PLAYING){box.classList.add('playing');btn.textContent='❚❚';}
+          if(e.data===YT.PlayerState.PAUSED){box.classList.remove('playing');btn.textContent='▶';}
+          if(e.data===YT.PlayerState.ENDED)next();
+        },
+        onError:function(){next();}}});
+  };
+  function load(play){label();if(ready&&player){if(play)player.loadVideoById(TRACKS[idx][0]);else player.cueVideoById(TRACKS[idx][0]);}}
+  function next(){idx=shuffle?Math.floor(Math.random()*TRACKS.length):(idx+1)%TRACKS.length;load(true);}
+  function prev(){idx=(idx-1+TRACKS.length)%TRACKS.length;load(true);}
+  btn.addEventListener('click',function(e){e.stopPropagation();started=true;
+    if(!ready)return;
+    var st=player.getPlayerState();
+    if(st===YT.PlayerState.PLAYING)player.pauseVideo();else player.playVideo();});
+  document.getElementById('sr-next').addEventListener('click',function(e){e.stopPropagation();started=true;next();});
+  document.getElementById('sr-prev').addEventListener('click',function(e){e.stopPropagation();started=true;prev();});
+  shufBtn.addEventListener('click',function(e){e.stopPropagation();shuffle=!shuffle;shufBtn.classList.toggle('on',shuffle);});
 })();
 </script>
 </body></html>
