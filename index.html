@@ -134,4 +134,57 @@ new IntersectionObserver(function(en){if(en[0].isIntersecting)run()},{threshold:
 .legal-body{border:2px solid #7b2ff7;border-top:none;background:rgba(10,4,24,.85);padding:16px 18px;font-size:13px;line-height:1.65;color:#cfc4e8}
 .legal-body p{margin:0 0 10px}.legal-body b{color:#fff}.legal-body a{color:#00e5ff}
 </style>
+<!-- SN1PER RADIO player (MySpace style) -->
+<style>
+body{padding-bottom:96px}
+#sniper-radio{position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:9px 12px;background:linear-gradient(135deg,#1a0b2e,#0d0520);border:2px solid #ff2e88;border-radius:14px;box-shadow:0 0 18px rgba(255,46,136,.55),0 6px 24px rgba(0,0,0,.7);color:#fff;font-family:Anton,Impact,sans-serif}
+#sniper-radio .disc{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 5px);border:2px solid #ffd60a;display:grid;place-items:center;font-size:16px}
+#sniper-radio.playing .disc{animation:sr-spin 1.8s linear infinite}
+@keyframes sr-spin{to{transform:rotate(360deg)}}
+#sniper-radio .meta{flex:1 1 auto;min-width:0;line-height:1.15}
+#sniper-radio .meta b{display:block;font-size:15px;letter-spacing:1px;color:#ffd60a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sniper-radio .meta span{display:block;font-family:Arial,sans-serif;font-size:11px;color:#00e5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sr-btn{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid #ffd60a;background:#ff2e88;color:#fff;font-size:20px;cursor:pointer;animation:sr-pulse 1.4s ease-in-out infinite}
+#sniper-radio.playing #sr-btn{animation:none;background:#7b2ff7}
+@keyframes sr-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.7)}50%{box-shadow:0 0 0 12px rgba(255,214,10,0)}}
+#sr-vol{flex:0 0 52px;accent-color:#ff2e88;cursor:pointer}
+@media(max-width:380px){#sr-vol{display:none}}
+</style>
+<div id="sniper-radio" role="region" aria-label="SN1PER RADIO player">
+  <div class="disc" aria-hidden="true">📻</div>
+  <div class="meta"><b>📻 COCOTEO FM</b><span id="sr-status">SN1PER RADIO — tap play</span></div>
+  <input id="sr-vol" type="range" min="0" max="100" value="55" aria-label="Volume">
+  <button id="sr-btn" type="button" aria-label="Play radio">▶</button>
+  <audio id="sr-audio" src="cocoteo-loop.mp3" loop preload="none"></audio>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('sniper-radio'),btn=document.getElementById('sr-btn'),
+      audio=document.getElementById('sr-audio'),vol=document.getElementById('sr-vol'),
+      status=document.getElementById('sr-status'),started=false;
+  audio.volume=0.55;
+  function setUI(){
+    var on=!audio.paused;
+    box.classList.toggle('playing',on);
+    btn.textContent=on?'❚❚':'▶';
+    btn.setAttribute('aria-label',on?'Pause radio':'Play radio');
+    status.textContent=on?'SN1PER RADIO — ON AIR':'SN1PER RADIO — tap play';
+  }
+  function play(){var p=audio.play();if(p&&p.catch)p.catch(function(){setUI();});}
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();started=true;
+    if(audio.paused)play();else audio.pause();
+  });
+  audio.addEventListener('play',setUI);
+  audio.addEventListener('pause',setUI);
+  audio.addEventListener('error',function(){status.textContent='Radio offline — tap to retry';});
+  vol.addEventListener('input',function(){audio.volume=vol.value/100;});
+  vol.addEventListener('click',function(e){e.stopPropagation();});
+  // MySpace-style: music starts on first tap anywhere (browsers block true autoplay)
+  document.addEventListener('pointerdown',function firstTap(e){
+    document.removeEventListener('pointerdown',firstTap);
+    if(!started&&audio.paused){started=true;play();}
+  });
+})();
+</script>
 </body></html>
