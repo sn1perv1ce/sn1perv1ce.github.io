@@ -83,7 +83,7 @@ document.querySelectorAll('.panel video').forEach(v=>{v.muted=true;v.play().catc
 (function(){var el=document.getElementById('amt'),done=false;
 function run(){if(done)return;done=true;var t0=null;
 function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/2200,1),e=1-Math.pow(1-p,3);
-el.textContent='$'+Math.round(890000000000*e).toLocaleString('en-US');
+var days=Math.max(0,Math.floor((Date.now()-Date.UTC(2026,11,30))/86400000)),target=100000000+days*150000;el.textContent='$'+Math.round(target*e).toLocaleString('en-US');
 if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
 new IntersectionObserver(function(en){if(en[0].isIntersecting)run()},{threshold:.4}).observe(document.getElementById('cash'));})();
 </script><style>
