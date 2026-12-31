@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0014"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>GLITCHES — LIVE OR PATCHED | SN1PERV1CE</title><meta name="description" content="Every GTA 6 money glitch: still live or patched dead. Run the green ones before Rockstar wakes up.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0014;color:#fff;font-family:Arial,Helvetica,sans-serif;padding-bottom:40px}
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(7,3,15,.96);border-bottom:3px solid #7b2ff7;flex-wrap:wrap}
+.tabs{flex-wrap:nowrap}.tabs a{font-family:Anton,Impact,sans-serif;letter-spacing:1px;font-size:15px;padding:9px 11px;white-space:nowrap;border:2px solid #5b21b6;color:#d8c8ff;text-decoration:none;border-radius:10px}
+.tabs a.on{background:#ffd60a;color:#000;border-color:#ffd60a}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px}
+h1{font-family:Anton,Impact,sans-serif;font-size:clamp(38px,9vw,64px);line-height:.95;margin:10px 0 4px;color:#ffd60a;text-shadow:4px 4px 0 #ff2e88}
+.sub{color:#d8c8ff;font-size:16px;margin:0 0 6px}.patch{color:#00e5ff;font-weight:bold;font-size:13px;letter-spacing:1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.filters button{font-family:Anton,Impact,sans-serif;letter-spacing:1px;font-size:16px;padding:10px 18px;border-radius:999px;border:2px solid #5b21b6;background:#1a0b2e;color:#d8c8ff;cursor:pointer}
+.filters button.on{background:#ffd60a;color:#000;border-color:#ffd60a}
+.filters button.live.on{background:#00e676;border-color:#00e676}
+.filters button.dead.on{background:#ff1744;color:#fff;border-color:#ff1744}
+#q{width:100%;padding:13px 16px;border-radius:12px;border:2px solid #5b21b6;background:#120826;color:#fff;font-size:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{position:relative;border:2px solid #5b21b6;border-radius:14px;padding:16px;background:linear-gradient(160deg,#1a0b2e,#0d0520);overflow:hidden}
+.card.live{border-color:#00e676;box-shadow:0 0 14px rgba(0,230,118,.25)}
+.card.patched{border-color:#ff1744;opacity:.82}
+.card.patched:before{content:"✕";position:absolute;right:6px;top:-18px;font-size:110px;font-weight:900;color:rgba(255,23,68,.28);line-height:1;pointer-events:none}
+.status{display:inline-block;font-family:Anton,Impact,sans-serif;letter-spacing:2px;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.live .status{background:#00e676;color:#00210f}.patched .status{background:#ff1744;color:#fff}
+.card h2{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:.5px;margin:0 0 6px;line-height:1.05}
+.card p{margin:0 0 14px;color:#cfc4e8;font-size:14.5px;line-height:1.45}
+.foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+a.video{font-family:Anton,Impact,sans-serif;letter-spacing:1px;background:#ff2e88;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;border:2px solid #ffd60a;font-size:15px}
+span.novideo{font-family:Anton,Impact,sans-serif;letter-spacing:1px;color:#9d8fc4;border:2px dashed #5b21b6;padding:9px 14px;border-radius:10px;font-size:14px}
+.clip{color:#00e5ff;font-size:12px;font-weight:bold;letter-spacing:1px}
+.legal{max-width:900px;margin:26px auto 0;padding:0 14px;color:#9d8fc4;font-size:12px;line-height:1.6}
+.legal a{color:#00e5ff}
+.hide{display:none!important}
+</style></head><body>
+<nav class="tabs"><a href="index.html">HOME</a><a href="map.html">THE MAP</a><a href="wiki.html">WIKI</a><a href="glitches.html" class="on">GLITCHES</a></nav>
+<div class="wrap">
+<h1>LIVE OR DEAD?</h1>
+<p class="sub">Green means run it tonight. Red X means Rockstar already buried it. Don't waste your time on a corpse.</p>
+<p class="patch">LAST PATCH CHECK: 1.003.001 — NO NEW PATCH. THE MONEY STILL WORKS.</p>
+<div class="filters">
+<button class="on" data-f="all">ALL</button>
+<button class="live" data-f="live">● LIVE</button>
+<button class="dead" data-f="patched">✕ PATCHED</button>
+</div>
+<input id="q" type="search" placeholder="Search a glitch…" aria-label="Search glitches">
+<div class="grid" id="grid"></div>
+</div>
+<p class="legal">Fan-made, unofficial. Not affiliated with Rockstar Games or Take-Two Interactive. Methods can stop working after any patch — run them at your own risk. Takedown: <a href="mailto:sn1perv1ce@proton.me">sn1perv1ce@proton.me</a>. © 2026 SN1PERV1CE.</p>
+<script>
+var G=[
+{name:"BOAT BAG DUPE",s:"live",d:"One leg on the front stair, drop the bag, HOLD pickup. Duplicate bag, sell it right in front of Yasmani.",clip:"CLIP 71 — DROPPING SOON",yt:""},
+{name:"GHOST BAG — $300,000",s:"live",d:"Sell nothing. Walk away with three hundred grand. Leonida's dumbest bag.",clip:"CLIP 69",yt:"https://youtube.com/shorts/qoSrz0i5YH4"},
+{name:"ROB THE POLICE, ZERO STARS",s:"live",d:"Hamlet police station. Take their money, walk out clean. They won't even blink.",clip:"CLIP 70",yt:"https://youtube.com/shorts/SfLT4ylKciA"},
+{name:"LOCKED BANK GLITCH",s:"live",d:"Sinfrontera bank, through the glass. $10K office safes, vault never opens, you still get paid.",clip:"CLIP 68",yt:"https://youtube.com/shorts/8vtl1OLnhIA"},
+{name:"SOLO LADDER DUPE",s:"live",d:"No partner. One ladder, one bag, climb and drop sideways. The big one.",clip:"CLIP 24",yt:"https://youtube.com/shorts/PGqUqU2ymDA"},
+{name:"HAND OVER BAG DUPE",s:"live",d:"Hand the bag over, crouch, switch, hand it again. Two bags. Johnny tested it himself.",clip:"CLIP 19",yt:"https://youtube.com/shorts/jIkMG9Emlxg"},
+{name:"INFINITE MONEY",s:"live",d:"The bag doubles. $15,800 turns into $78,210. Do the math, then do it again.",clip:"CLIP 37",yt:"https://youtube.com/shorts/8iT9_4f-9f0"},
+{name:"SCOOTER BROS CAR DUPE",s:"live",d:"Copy any car, sell the copy. Emerus money, about $30K a pop. Sell the street copy only.",clip:"CLIP 21",yt:"https://youtube.com/shorts/T0nBVcU-1qQ"},
+{name:"DRONE RACE GOD MODE",s:"live",d:"Top Fun drone race, shove the operator, confirm as it lands. No wanted level. Rob in peace.",clip:"CLIP 22",yt:"https://youtube.com/shorts/IreKmcFjdoc"},
+{name:"INVISIBLE GLITCH",s:"live",d:"Push the car in, switch at the exact moment, guards drop their weapons. You're a ghost.",clip:"CLIP 11",yt:"https://youtube.com/shorts/OQ10XXjfq70"},
+{name:"MARIANA PICKUP STACK",s:"live",d:"Swamp pickup box refills forever, no save, no reload. Stack it till you're bored. Johnny confirmed.",clip:"CLIP 1",yt:"https://youtube.com/shorts/C3jGXEW5VBA"},
+{name:"PORT GELLHORN LOOT LOOP",s:"live",d:"Walk the loop, break line of sight, loot respawns. $2,000 a lap, Tyrone pays best.",clip:"CLIPS 4 + 40",yt:"https://youtube.com/shorts/GxEUwqx2ynE"},
+{name:"RIP OUT ATMs — $40K LOOP",s:"live",d:"Tear the ATM out, loop it, $40K. Subtle? No. Paid? Yes.",clip:"CLIP 36",yt:"https://youtube.com/shorts/vtbMs94vWXs"},
+{name:"SPRAY THE STORE, NO STARS",s:"live",d:"Hit the store, no wanted level follows you out. Free money, clean exit.",clip:"CLIP 34",yt:"https://youtube.com/shorts/L4JB7Df2tGg"},
+{name:"SECURITY VAN — $10K INTO $100K",s:"live",d:"Tail the van, take the bag, flip it into six figures.",clip:"CLIP 41",yt:"https://youtube.com/shorts/0z9CyMdUQWQ"},
+{name:"BANK ROBBERY GLITCH",s:"live",d:"Johnny's own run. Walk in, walk out rich.",clip:"CLIP 39",yt:"https://youtube.com/shorts/HSUmPfeSoss"},
+{name:"STASH BAG DROP",s:"patched",d:"The original. Patched Dec 8. Dead and buried — the ladder and hand-over took its place.",clip:"",yt:""},
+{name:"APOLLO / HAMLET INFINITE LOOP",s:"patched",d:"Infinite loop patched Nov 30. Apollo still pays once, the loop is a corpse.",clip:"",yt:""},
+{name:"COTTONMOUTH TRUNK LOOP",s:"patched",d:"Johnny tested it Dec 16 — patched. The Mariana pickup stack is the one that still lives.",clip:"",yt:""}
+];
+var grid=document.getElementById('grid');
+G.forEach(function(g){
+ var c=document.createElement('article');c.className='card '+g.s;c.dataset.s=g.s;c.dataset.t=(g.name+' '+g.d).toLowerCase();
+ var foot=g.yt?'<a class="video" href="'+g.yt+'" target="_blank" rel="noopener">▶ WATCH THE CLIP</a>':'<span class="novideo">NO VIDEO YET</span>';
+ c.innerHTML='<span class="status">'+(g.s==='live'?'● LIVE':'✕ PATCHED')+'</span><h2>'+g.name+'</h2><p>'+g.d+'</p><div class="foot">'+foot+(g.clip?'<span class="clip">'+g.clip+'</span>':'')+'</div>';
+ grid.appendChild(c);
+});
+var f='all',q=document.getElementById('q');
+function apply(){document.querySelectorAll('.card').forEach(function(c){
+ c.classList.toggle('hide',!((f==='all'||c.dataset.s===f)&&c.dataset.t.indexOf(q.value.toLowerCase())>-1));});}
+document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');f=b.dataset.f;apply();};});
+q.addEventListener('input',apply);
+if(location.hash==='#patched')document.querySelector('[data-f=patched]').click();
+if(location.hash==='#live')document.querySelector('[data-f=live]').click();
+</script></body></html>

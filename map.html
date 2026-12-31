@@ -12,14 +12,14 @@ h1{font-family:Anton;font-size:32px;letter-spacing:1px}h1 span{color:#ffd60a}
 .tgl{border:1px solid #5b21b6;background:#120826;color:#d8c8ff;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
 .chips{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
 .chip{flex:none;border:1px solid #5b21b6;background:#120826;color:#8b76c4;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;opacity:.55}
-.chip.on{color:#0a0420;opacity:1}
+.chip.on{color:#0a0420;opacity:1}.chip.sel{outline:3px solid #fff;outline-offset:1px;opacity:1}
 #view{position:relative;height:72vh;overflow:hidden;background:#0a0420;touch-action:none;cursor:grab;border-top:1px solid #3b1470;border-bottom:1px solid #3b1470}
 #world{position:absolute;left:0;top:0;width:100%;transform-origin:0 0}
 #base{width:100%;display:block;filter:brightness(.78) saturate(1.25) hue-rotate(-16deg) contrast(1.06)}
 #tint{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 52%,rgba(255,46,136,.14),transparent 55%),radial-gradient(ellipse at 30% 35%,rgba(34,211,238,.10),transparent 50%),linear-gradient(180deg,rgba(20,4,48,.25),transparent 30%,transparent 75%,rgba(10,2,28,.45));mix-blend-mode:screen;pointer-events:none}
 .mk{position:absolute;transform:translate(-50%,-50%);border:2px solid #0a0420;border-radius:50%;color:#0a0420;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 8px rgba(0,0,0,.7);z-index:2}
 .mk.sel{outline:3px solid #fff;z-index:5}
-.cluster{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffd60a;border-radius:50%;background:rgba(20,4,48,.88);color:#ffd60a;font-family:Anton;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 14px rgba(255,46,136,.55);z-index:3}
+.cluster{transition:background .2s,color .2s,border-color .2s;position:absolute;transform:translate(-50%,-50%);border:2px solid #ffd60a;border-radius:50%;background:rgba(20,4,48,.88);color:#ffd60a;font-family:Anton;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 14px rgba(255,46,136,.55);z-index:3}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:10}
 .zoom button{width:42px;height:42px;border-radius:12px;border:1px solid #7c3aed;background:rgba(18,8,38,.9);color:#fff;font-size:20px;font-weight:900;cursor:pointer}
 #card{position:fixed;left:12px;right:12px;bottom:12px;background:#14082c;border:1px solid #7c3aed;border-radius:16px;padding:14px;z-index:50;transform:translateY(140%);transition:transform .25s;box-shadow:0 12px 40px rgba(0,0,0,.7)}
@@ -34,7 +34,7 @@ h1{font-family:Anton;font-size:32px;letter-spacing:1px}h1 span{color:#ffd60a}
 #x{position:absolute;right:10px;top:8px;background:none;border:none;color:#b79ced;font-size:22px;cursor:pointer}
 footer{padding:16px;color:#8b76c4;font-size:12px;line-height:1.6}
 footer a{color:#22d3ee}
-.tabs{position:sticky;top:0;z-index:60;display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(7,3,15,.96);border-bottom:3px solid #7b2ff7}.tabs a{font-family:Anton,Impact,sans-serif;letter-spacing:2px;font-size:17px;padding:9px 20px;border:2px solid #5b21b6;color:#d8c8ff;text-decoration:none;border-radius:10px}.tabs a.on{background:#ffd60a;color:#000;border-color:#ffd60a} a{color:inherit}</style></head><body><nav class="tabs"><a href="index.html" class="">HOME</a><a href="map.html" class="on">THE MAP</a><a href="wiki.html" class="">WIKI</a></nav>
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(7,3,15,.96);border-bottom:3px solid #7b2ff7}.tabs a{font-family:Anton,Impact,sans-serif;letter-spacing:1px;font-size:15px;padding:9px 11px;white-space:nowrap;border:2px solid #5b21b6;color:#d8c8ff;text-decoration:none;border-radius:10px}.tabs a.on{background:#ffd60a;color:#000;border-color:#ffd60a} a{color:inherit}</style></head><body><nav class="tabs"><a href="index.html" class="">HOME</a><a href="map.html" class="on">THE MAP</a><a href="wiki.html" class="">WIKI</a><a href="glitches.html" class="">GLITCHES</a></nav>
 <header><h1>THE MAP <span>— LEONIDA, EVERYTHING MARKED.</span></h1><div class="sub">Codes, money, secrets, animals, loot, cars, shops, people — todo. Tap a marker. Zoom in, it opens up.</div></header>
 <div class="bar"><input id="q" placeholder="Search spot, animal or code…"><button class="tgl" id="allon">ALL ON</button><button class="tgl" id="alloff">ALL OFF</button><div id="count"></div></div>
 <div class="chips" id="chips"></div>
@@ -50,14 +50,14 @@ const SYM={"CODES": "#", "MONEY": "$", "SECRETS": "\u2605", "FREE RIDES": "\u25b
 const CATS=["CODES", "MONEY", "SECRETS", "FREE RIDES", "WEAPONS", "COLLECTIBLES", "ANIMALS", "LOOT", "VEHICLES", "BUSINESSES", "ACTIVITIES", "LANDMARKS", "SHOPS", "EASTER EGGS", "NPCs", "PROPERTIES"];
 const view=document.getElementById('view'),world=document.getElementById('world'),marks=document.getElementById('marks');
 let scale=1,tx=0,ty=0,query='';
-const enabled=new Set(CATS);
+let selectedCat=null; // null = ALL categories; a category name = solo filter; 'NONE' = all off
 function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
  const sz=Math.max(7,Math.min(18,17/scale));
  document.querySelectorAll('.mk').forEach(m=>{m.style.width=sz+'px';m.style.height=sz+'px';m.style.fontSize=(sz*.58)+'px';m.style.borderWidth=(sz>15?2:1)+'px'});
- document.querySelectorAll('.cluster').forEach(m=>{const s=Math.max(24,Math.min(40,34/scale));m.style.width=s+'px';m.style.height=s+'px';m.style.fontSize=(s*.36)+'px'});}
-function visible(){return DATA.filter(d=>enabled.has(d.cat)&&(!query||(d.name+' '+d.code+' '+d.reg+' '+d.cat).toLowerCase().includes(query)));}
+ document.querySelectorAll('.cluster').forEach(m=>{const n=+m.dataset.n||1;const base=Math.max(24,Math.min(40,34/scale));const s=Math.min(52,base*(1+Math.min(.38,Math.log10(n)*.22)));m.style.width=s+'px';m.style.height=s+'px';m.style.fontSize=(s*.36)+'px'});}
+function visible(){return DATA.filter(d=>(selectedCat===null||d.cat===selectedCat)&&(!query||(d.name+' '+d.code+' '+d.reg+' '+d.cat).toLowerCase().includes(query)));}
 function render(){marks.innerHTML='';const vis=visible();
- document.getElementById('count').textContent=vis.length+' SPOTS MARKED';
+ document.getElementById('count').textContent=vis.length+' '+(selectedCat&&selectedCat!=='NONE'?selectedCat+' ':'')+'SPOTS MARKED';
  const cluster=!query&&scale<2.6;
  if(cluster){
   const cell=9/scale,grid={};
@@ -65,8 +65,9 @@ function render(){marks.innerHTML='';const vis=visible();
   Object.values(grid).forEach(g=>{
    if(g.length===1){marks.appendChild(markerEl(g[0]));return;}
    const cx=g.reduce((a,d)=>a+d.px,0)/g.length,cy=g.reduce((a,d)=>a+d.py,0)/g.length;
-   const c=document.createElement('div');c.className='cluster';c.textContent=g.length;
-   c.style.left=cx+'%';c.style.top=cy+'%';c.title=g.length+' spots — tap to zoom';
+   const c=document.createElement('div');c.className='cluster';c.textContent=g.length;c.dataset.n=g.length;c.dataset.cat=selectedCat||'ALL';
+   c.style.left=cx+'%';c.style.top=cy+'%';c.title=g.length+' '+(selectedCat&&selectedCat!=='NONE'?selectedCat+' ':'')+'spots — tap to zoom';
+   if(selectedCat&&COLORS[selectedCat]){c.style.background=COLORS[selectedCat];c.style.borderColor='#fff';c.style.color='#0a0420';c.style.boxShadow='0 0 16px '+COLORS[selectedCat];}
    c.onclick=e=>{e.stopPropagation();const W=world.offsetWidth,H=world.offsetHeight;
      scale=Math.min(8,scale*1.9);tx=view.clientWidth/2-cx/100*W*scale;ty=view.clientHeight/2-cy/100*H*scale;render();};
    marks.appendChild(c);});
@@ -81,12 +82,19 @@ function openCard(d,m){document.querySelectorAll('.mk.sel').forEach(e=>e.classLi
  document.getElementById('card').classList.add('open');}
 document.getElementById('x').onclick=()=>document.getElementById('card').classList.remove('open');
 const chips=document.getElementById('chips');
+function syncChips(){document.querySelectorAll('.chip').forEach(b=>{const c=b.dataset.cat;
+ const on=selectedCat===null||selectedCat===c;
+ b.classList.toggle('on',on);b.classList.toggle('sel',selectedCat===c);
+ b.setAttribute('aria-pressed',selectedCat===c?'true':'false');
+ b.style.background=on?COLORS[c]:'';});}
 CATS.forEach(c=>{const n=DATA.filter(d=>d.cat===c).length;
  const b=document.createElement('button');b.className='chip on';b.textContent=c+' '+n;b.style.background=COLORS[c];b.dataset.cat=c;
- b.onclick=()=>{enabled.has(c)?enabled.delete(c):enabled.add(c);b.classList.toggle('on',enabled.has(c));b.style.background=enabled.has(c)?COLORS[c]:'';render()};
+ b.title='Tap to show only '+c+'. Tap again to show everything.';
+ // Solo filter: tap a category = ONLY that category (clusters recolor + recount).
+ // Tap the same category again = back to ALL.
+ b.onclick=()=>{selectedCat=(selectedCat===c?null:c);syncChips();render()};
  chips.appendChild(b);});
-function setAll(on){enabled.clear();if(on)CATS.forEach(c=>enabled.add(c));
- document.querySelectorAll('.chip').forEach(b=>{b.classList.toggle('on',on);b.style.background=on?COLORS[b.dataset.cat]:''});render();}
+function setAll(on){selectedCat=on?null:'NONE';syncChips();render();}
 document.getElementById('allon').onclick=()=>setAll(true);
 document.getElementById('alloff').onclick=()=>setAll(false);
 document.getElementById('q').oninput=e=>{query=e.target.value.toLowerCase();render()};

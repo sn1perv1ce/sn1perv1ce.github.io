@@ -1,10 +1,11 @@
 /* SN1PERV1CE service worker — cache the guide so it runs like an app */
-var CACHE = 'sn1perv1ce-v1';
+var CACHE = 'sn1perv1ce-v2';
 var CORE = [
   './',
   './index.html',
   './map.html',
   './wiki.html',
+  './glitches.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
