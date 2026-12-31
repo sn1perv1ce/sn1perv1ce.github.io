@@ -31,6 +31,7 @@ h1{font-family:Anton;font-size:32px;letter-spacing:1px}h1 span{color:#ffd60a}
 .reg{color:#b79ced;font-size:13px}.desc{margin:8px 0;font-size:15px;line-height:1.45}
 .code{font-family:Anton;font-size:28px;color:#ffd60a;letter-spacing:2px;margin:6px 0}
 .watch{display:inline-block;background:#ff2e88;color:#fff;font-family:Anton;letter-spacing:1px;padding:11px 18px;border-radius:10px;text-decoration:none;margin-top:6px}
+.clist{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:10px}.citem{text-align:left;background:#1d0b3d;border:1px solid #5b21b6;color:#f3eaff;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px}.citem b{display:block;font-size:15px}.citem span{color:#b79ced;font-size:12px}.czoom{margin-top:10px;background:#ffd60a;color:#0a0420;border:none;font-family:Anton;letter-spacing:1px;padding:11px 18px;border-radius:10px;cursor:pointer}
 #x{position:absolute;right:10px;top:8px;background:none;border:none;color:#b79ced;font-size:22px;cursor:pointer}
 footer{padding:16px;color:#8b76c4;font-size:12px;line-height:1.6}
 footer a{color:#22d3ee}
@@ -66,16 +67,24 @@ function render(){marks.innerHTML='';const vis=visible();
    if(g.length===1){marks.appendChild(markerEl(g[0]));return;}
    const cx=g.reduce((a,d)=>a+d.px,0)/g.length,cy=g.reduce((a,d)=>a+d.py,0)/g.length;
    const c=document.createElement('div');c.className='cluster';c.textContent=g.length;c.dataset.n=g.length;c.dataset.cat=selectedCat||'ALL';
-   c.style.left=cx+'%';c.style.top=cy+'%';c.title=g.length+' '+(selectedCat&&selectedCat!=='NONE'?selectedCat+' ':'')+'spots — tap to zoom';
+   c.style.left=cx+'%';c.style.top=cy+'%';c.title=g.length+' '+(selectedCat&&selectedCat!=='NONE'?selectedCat+' ':'')+'spots — tap to see them';
    if(selectedCat&&COLORS[selectedCat]){c.style.background=COLORS[selectedCat];c.style.borderColor='#fff';c.style.color='#0a0420';c.style.boxShadow='0 0 16px '+COLORS[selectedCat];}
-   c.onclick=e=>{e.stopPropagation();const W=world.offsetWidth,H=world.offsetHeight;
-     scale=Math.min(8,scale*1.9);tx=view.clientWidth/2-cx/100*W*scale;ty=view.clientHeight/2-cy/100*H*scale;render();};
+   c.onclick=e=>{e.stopPropagation();openCluster(g,cx,cy)};
    marks.appendChild(c);});
  }else{vis.forEach(d=>marks.appendChild(markerEl(d)));}
  apply();}
 function markerEl(d){const m=document.createElement('div');m.className='mk';m.textContent=SYM[d.cat]||'●';
  m.style.left=d.px+'%';m.style.top=d.py+'%';m.style.background=COLORS[d.cat]||'#fff';m.title=d.name;
  m.onclick=e=>{e.stopPropagation();openCard(d,m)};return m;}
+function openCluster(g,cx,cy){const cat=(selectedCat&&selectedCat!=='NONE')?selectedCat:null;
+ const col=cat?COLORS[cat]:'#ffd60a';
+ const head=`<div class="cat" style="color:${col}">${cat?cat+' — HIGHLIGHTED':'ALL SPOTS'}</div><h2>${g.length} ${cat?cat+' ':''}SPOTS HERE</h2><div class="reg">Tap one for its info${cat?' — only '+cat+' shown':''}.</div>`;
+ const items=g.slice().sort((a,b)=>a.name.localeCompare(b.name)).map((d,i)=>`<button class="citem" data-i="${i}"><b>${SYM[d.cat]||'●'} ${d.name}</b><span>${d.cat} · ${d.reg}${d.code?' · CODE '+d.code:''}</span></button>`).join('');
+ document.getElementById('cardbody').innerHTML=head+`<div class="clist">${items}</div><button class="czoom" id="czoom">ZOOM INTO THIS CIRCLE +</button>`;
+ const sorted=g.slice().sort((a,b)=>a.name.localeCompare(b.name));
+ document.querySelectorAll('.citem').forEach(b=>b.onclick=()=>openCard(sorted[+b.dataset.i],null));
+ document.getElementById('czoom').onclick=()=>{const W=world.offsetWidth,H=world.offsetHeight;scale=Math.min(8,scale*1.9);tx=view.clientWidth/2-cx/100*W*scale;ty=view.clientHeight/2-cy/100*H*scale;document.getElementById('card').classList.remove('open');render();};
+ document.getElementById('card').classList.add('open');}
 function openCard(d,m){document.querySelectorAll('.mk.sel').forEach(e=>e.classList.remove('sel'));if(m)m.classList.add('sel');
  const ph=d.clip&&COVERS[d.clip]?`<img src="${COVERS[d.clip]}">`:`<div class="tile" style="background:${COLORS[d.cat]}">${SYM[d.cat]} ${d.cat}</div>`;
  document.getElementById('cardbody').innerHTML=ph+`<div class="cat" style="color:${COLORS[d.cat]}">${d.cat}</div><h2>${d.name}</h2><div class="reg">${d.reg}</div><p class="desc">${d.desc}</p>`+(d.code?`<div class="code">${d.code}</div>`:'')+(d.yt?`<a class="watch" href="https://youtube.com/shorts/${d.yt}" target="_blank">WATCH THE CLIP ▶</a>`:'');
